@@ -1,19 +1,79 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Daftar Warga Kelurahan</title>
+    <title>Daftar Warga</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #555;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        tr:hover {
+            background-color: #e8f0fe;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
     <h1>Daftar Warga</h1>
-    <ul>
-        {% for warga in object_list %}
-            <li>
-                <a href="{% url 'warga-detail' warga.pk %}">{{ warga.nama_lengkap }}</a>
-                - NIK: {{ warga.nik }}
-            </li>
-        {% empty %}
-            <li>Belum ada data warga yang terdaftar.</li>
-        {% endfor %}
-    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama Lengkap</th>
+                <th>NIK</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for warga in object_list %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>
+                    <a href="{% url 'warga_detail' warga.pk %}">
+                        {{ warga.nama_lengkap }}
+                    </a>
+                </td>
+                <td>{{ warga.nik }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" style="text-align: center;">Belum ada data warga yang terdaftar.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
 </body>
 </html>
