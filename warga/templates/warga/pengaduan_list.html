@@ -35,11 +35,39 @@
         tr:hover {
             background-color: #e8f0fe;
         }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-tambah {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        .btn-tambah:hover {
+            background-color: #0056b3;
+        }
     </style>
 </head>
 <body>
     <h1>Daftar Semua Pengaduan</h1>
 
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="{% url 'pengaduan-tambah' %}" class="btn-tambah">
+            + Tambah Pengaduan
+        </a>
+    </div>
+    
     <table>
         <thead>
             <tr>
@@ -53,7 +81,12 @@
             <tr>
                 <td>{{ forloop.counter }}</td>
                 <td>{{ pengaduan.judul }}</td>
-                <td>{{ pengaduan.pelapor.nama_lengkap }}</td>
+                <td>
+                    <!-- Nama warga dijadikan link ke halaman detail -->
+                    <a href="{% url 'warga_detail' pengaduan.pelapor.pk %}">
+                        {{ pengaduan.pelapor.nama_lengkap }}
+                    </a>
+                </td>
             </tr>
             {% empty %}
             <tr>
