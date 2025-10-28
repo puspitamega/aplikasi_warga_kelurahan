@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Konfirmasi Hapus Pengaduan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 40px;
+            color: #333;
+        }
+
+        .container {
+            width: 45%;
+            min-width: 320px;
+            margin: 60px auto;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #c82333;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        strong {
+            color: #000;
+        }
+
+        form {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #bd2130;
+        }
+
+        a {
+            background-color: #6c757d;
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        a:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Konfirmasi Hapus Pengaduan</h1>
+        <p>Apakah Anda yakin ingin menghapus pengaduan ini?</p>
+        <p><strong>{{ object.judul }}</strong></p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">Ya, Hapus</button>
+            <a href="{% url 'warga_detail' object.pelapor.pk %}">Batal</a>
+        </form>
+    </div>
+</body>
+</html>

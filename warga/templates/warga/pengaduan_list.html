@@ -74,6 +74,7 @@
                 <th>No</th>
                 <th>Judul Pengaduan</th>
                 <th>Nama Pelapor</th>
+                <th>Aksi</th>
             </tr>
         </thead>
         <tbody>
@@ -87,10 +88,14 @@
                         {{ pengaduan.pelapor.nama_lengkap }}
                     </a>
                 </td>
+                <td>
+                    <a href="{% url 'pengaduan_edit' pengaduan.pk %}">Edit</a> |
+                    <a href="{% url 'pengaduan_hapus' pengaduan.pk %}">Hapus</a>
+                </td>
             </tr>
             {% empty %}
             <tr>
-                <td colspan="3" style="text-align: center;">Belum ada pengaduan yang terdaftar.</td>
+                <td colspan="4" style="text-align: center;">Belum ada pengaduan yang terdaftar.</td>
             </tr>
             {% endfor %}
         </tbody>

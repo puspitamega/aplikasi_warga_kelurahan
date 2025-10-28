@@ -83,6 +83,20 @@
         .status.BARU { background-color: #007bff; }
         .status.DIPROSES { background-color: #ffc107; color: #222; }
         .status.SELESAI { background-color: #28a745; }
+
+        /* Tombol hapus kecil */
+        .btn-hapus {
+            background-color: #dc3545;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .btn-hapus:hover {
+            background-color: #b02a37;
+        }
     </style>
 </head>
 <body>
@@ -112,6 +126,8 @@
             </tr>
         </table>
 
+        <a href="{% url 'warga_edit' object.pk %}" class="back-link">Edit Data</a> 
+        <a href="{% url 'warga_hapus' object.pk %}" class="back-link">Hapus Data</a>
         <a href="{% url 'warga_list' %}" class="back-link">← Kembali ke Daftar Warga</a>
         <a href="{% url 'pengaduan_list' %}" class="back-link">← Kembali ke Daftar Pengaduan</a>
 
@@ -125,6 +141,7 @@
                     <th>Judul Pengaduan</th>
                     <th>Deskripsi</th>
                     <th>Status</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -134,6 +151,9 @@
                     <td>{{ aduan.judul }}</td>
                     <td>{{ aduan.deskripsi }}</td>
                     <td><span class="status {{ aduan.status }}">{{ aduan.get_status_display }}</span></td>
+                    <td>
+                        <a href="{% url 'pengaduan_hapus' aduan.pk %}" class="btn-hapus">Hapus</a>
+                    </td>
                 </tr>
                 {% endfor %}
             </tbody>
